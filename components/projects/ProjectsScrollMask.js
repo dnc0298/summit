@@ -99,6 +99,12 @@ export default function ProjectsScrollMask({ children }) {
 
     return `radial-gradient(circle at 50% 50%, #000 0%, #000 ${radius - MASK_FEATHER}%, transparent ${radius}%)`;
   });
+  // Mobile browsers often repaint the full masked layer while scrolling. Drive
+  // a simple circular clip there instead; keep the feathered mask on desktop.
+  const mobileRevealClip = useTransform(
+    maskRadius,
+    (radius) => `circle(${radius}% at 50% 50%)`
+  );
   const contentOpacity = useTransform(maskProgress, [0, MASK_SETTLE_PROGRESS], [0, 1]);
   // Keep the zoom in sync with scroll so fast entry from above cannot leave
   // carousel images scaled and clipped after the reveal has settled.
@@ -131,10 +137,11 @@ export default function ProjectsScrollMask({ children }) {
             style={{
               maskImage: motionReduced ? "none" : irisMask,
               WebkitMaskImage: motionReduced ? "none" : irisMask,
+              "--mobile-reveal-clip": motionReduced ? "none" : mobileRevealClip,
               maskRepeat: "no-repeat",
               WebkitMaskRepeat: "no-repeat",
             }}
-            className="absolute inset-0 bg-black"
+            className="projects-scroll-reveal absolute inset-0 bg-black"
           >
             <motion.div
               style={{

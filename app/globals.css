@@ -3,6 +3,14 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@media (max-width: 767px) {
+  .projects-scroll-reveal {
+    clip-path: var(--mobile-reveal-clip);
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
