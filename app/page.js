@@ -1,69 +1,65 @@
-import Image from "next/image";
+import Silk from "@/components/ui/honest-silk";
+import SplashCursor from "@/components/ui/SplashCursor";
+import WhatWeDo from "@/components/WhatWeDo";
+import Services from "@/components/Services";
+import AboutMe from "@/components/AboutMe";
+import Footer from "@/components/Footer";
+import SelectedProjects from "@/components/SelectedProjects";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <main
+        id="hero"
+        className="hero-section sticky top-0 z-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-black text-white"
+      >
+        <Silk
+          className="z-0"
+          color="#000000"
+          secondaryColor="#171717"
+          sheenColor="#0006A6"
+          sheen={0.24}
+          scale={1}
+          depth={0.5}
+          softness={0.65}
+          angle={20}
+          speed={6}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <SplashCursor
+          contained
+          rainbow
+          size={0.45}
+          force={0.35}
+          swirl={3}
+          trail={1.15}
+          clickSplash
+          colorSpeed={2}
+          intensity={0.55}
+          momentum={4.2}
+          shading={0.87}
+          glow={0.14}
+          quality="medium"
+          intro={false}
+          theme="dark"
+          zIndex={1}
+        />
+        <div data-hero-copy className="absolute inset-0 z-10">
+          <div className="hero-description absolute left-[4vw] top-[42%] z-10 max-w-[310px] font-hybi text-[clamp(0.875rem,3.6vw,1.05rem)] font-normal leading-[1.2] tracking-[0.005em] md:left-[5vw] md:top-[39%] md:max-w-[360px] md:text-[clamp(1.05rem,2vw,1.25rem)] lg:left-[5.6vw] lg:top-[36.5%] lg:max-w-[490px] lg:text-[clamp(1rem,1.35vw,1.5rem)]">
+            Product Designer care lucrează la experiențe digitale, produse AI și
+            sisteme inteligente.
+          </div>
+          <div className="hero-wordmark absolute bottom-[2.5%] left-0 z-10 flex w-full justify-center px-[4vw] md:px-[5vw] lg:px-[5.6vw]">
+            <h1 className="w-full whitespace-nowrap text-center font-futura text-[clamp(2.25rem,17.8vw,7rem)] font-bold leading-[0.85] tracking-[0.08em] md:text-[clamp(8rem,17.15vw,14rem)] md:tracking-[0.065em] lg:text-[clamp(9rem,18.5vw,34rem)] lg:tracking-[0.1em]">
+              Summit.
+            </h1>
+          </div>
         </div>
       </main>
-    </div>
+      <WhatWeDo />
+      <SelectedProjects />
+      <Services />
+      <AboutMe />
+      <Footer />
+    </>
   );
 }

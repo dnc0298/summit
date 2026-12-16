@@ -1,0 +1,113 @@
+.screen {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  color: #151515;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    background-color 900ms cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 480ms;
+}
+
+.inFlight {
+  background-color: rgb(255 255 255 / 0%);
+}
+
+.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.4vh, 24px);
+  transform: translateY(-1.5vh);
+}
+
+.logo {
+  position: relative;
+  width: min(390px, 72vw);
+  aspect-ratio: 4196.39 / 3655.42;
+  -webkit-mask-image: url("/summit-logo.svg");
+  mask-image: url("/summit-logo.svg");
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  isolation: isolate;
+}
+
+.logoFlight {
+  transform-origin: top left;
+  transition: transform 900ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 110ms linear;
+}
+
+.active {
+  opacity: 1;
+}
+
+.progress {
+  margin: 0;
+  font-family: var(--font-futura-local), sans-serif;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1;
+  letter-spacing: 0.015em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.inFlight .progress {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen {
+    transition-duration: 50ms;
+  }
+
+  .inFlight .progress {
+    transition: none;
+  }
+
+  .logoFlight {
+    transition: none;
+  }
+
+  .photo {
+    transition: none;
+  }
+}
