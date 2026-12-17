@@ -2,19 +2,22 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Turnstile from "@/components/Turnstile";
 import { ArrowUpRight, CalendarDays, Mail, Paperclip, Phone } from "lucide-react";
 
 const projectTypes = ["Website", "Identitate vizuală", "Logo", "Altele"];
 const budgets = ["Sub 500 €", "500–1.000 €", "1.000–5.000 €", "Peste 5.000 €"];
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 
-export default function ContactForm() {
+export default function ContactForm({ turnstileSiteKey = "" }) {
   const [selectedTypes, setSelectedTypes] = useState(["Website"]);
   const [budget, setBudget] = useState("");
   const [brief, setBrief] = useState(null);
   const [fileError, setFileError] = useState("");
   const [status, setStatus] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   const toggleType = (type) => {
     setSelectedTypes((current) => current.includes(type)
@@ -36,10 +39,16 @@ export default function ContactForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+    if (!turnstileToken) {
+      setStatus("Finalizează verificarea antirobot înainte de trimitere.");
+      return;
+    }
     const formElement = event.currentTarget;
     const formData = new FormData(formElement);
     formData.set("projectTypes", selectedTypes.join(", "));
     formData.set("budget", budget);
+    formData.set("cf-turnstile-response", turnstileToken);
     setIsSubmitting(true);
     setStatus("");
 
@@ -56,6 +65,8 @@ export default function ContactForm() {
     } catch (error) {
       setStatus(error.message || "A apărut o eroare. Încearcă din nou.");
     } finally {
+      setTurnstileToken("");
+      setTurnstileReset((version) => version + 1);
       setIsSubmitting(false);
     }
   };
@@ -193,8 +204,10 @@ export default function ContactForm() {
               <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" />
             </label>
 
+            <Turnstile siteKey={turnstileSiteKey} onToken={setTurnstileToken} resetVersion={turnstileReset} />
+
             <div className="flex flex-col gap-5 border-t border-white/20 pt-7 lg:flex-row lg:items-center lg:gap-8">
-              <button type="submit" disabled={isSubmitting} className="inline-flex min-h-14 shrink-0 items-center justify-center gap-5 bg-white px-7 font-hybi font-semibold text-black transition-colors hover:bg-white/80 disabled:cursor-wait disabled:opacity-60">
+              <button type="submit" disabled={isSubmitting || !turnstileToken} className="inline-flex min-h-14 shrink-0 cursor-pointer items-center justify-center gap-5 bg-white px-7 font-hybi font-semibold text-black transition-colors hover:bg-white/80 disabled:cursor-not-allowed disabled:opacity-60">
                 {isSubmitting ? "Se trimite..." : "Trimite solicitarea"}
                 <ArrowUpRight aria-hidden="true" size={20} strokeWidth={1.8} />
               </button>

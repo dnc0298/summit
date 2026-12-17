@@ -38,7 +38,7 @@ export async function POST(request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  if (!apiKey || !process.env.TURNSTILE_SECRET_KEY) {
     return Response.json(
       { error: "Trimiterea nu este configurată încă." },
       { status: 503 },
@@ -67,6 +67,19 @@ export async function POST(request) {
             "Completează numele, e-mailul valid și descrierea proiectului.",
         },
         { status: 400 },
+      );
+    }
+
+    const verification = await verifyTurnstile(
+      formData.get("cf-turnstile-response"),
+      new URL(request.url).hostname,
+    );
+    if (!verification.ok) {
+      return Response.json(
+        { error: verification.unavailable
+          ? "Verificarea antirobot este temporar indisponibilă. Încearcă din nou mai târziu."
+          : "Verificarea antirobot a expirat sau nu este validă. Reîncearcă verificarea." },
+        { status: verification.unavailable ? 503 : 403 },
       );
     }
 
@@ -146,3 +159,5 @@ export async function POST(request) {
     );
   }
 }
+import { verifyTurnstile } from "@/lib/turnstile";
+
