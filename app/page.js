@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import AboutMe from "@/components/AboutMe";
 import Footer from "@/components/Footer";
 import SelectedProjects from "@/components/SelectedProjects";
+import GraphicDesign from "@/components/GraphicDesign";
 
 export default function Home() {
   return (
@@ -58,6 +59,7 @@ export default function Home() {
       </main>
       <WhatWeDo />
       <SelectedProjects />
+      <GraphicDesign />
       <Services />
       <AboutMe />
       <Footer />

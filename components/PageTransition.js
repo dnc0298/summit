@@ -8,6 +8,7 @@ const LABELS = {
     despre: "DESPRE MINE",
     contact: "CONTACT",
     servicii: "SERVICII",
+    "graphic-design": "GRAPHIC DESIGN",
 };
 const ROUTE_LABELS = {
     "/contact": "CONTACT",
@@ -16,6 +17,9 @@ const ROUTE_LABELS = {
 const PROJECT_LABELS = {
     "mierea-casei": "MIEREA CASEI",
     "build-strong": "BUILD STRONG",
+    "extra-mile-zone": "EXTRA MILE ZONE",
+    "bloom": "BLOOM",
+    "casa-vibe": "CASA VIBE",
 };
 const TRANSITION_MS = 850;
 const CLOSED_MASK = "inset(100% 0 0 0)";
@@ -151,6 +155,23 @@ export default function PageTransition() {
             }
             activeRef.current = true;
             cancelRef.current = false;
+            // Replace the source entry so Back returns to the gallery position,
+            // even when the visitor scrolled here from another section's anchor.
+            const returnTarget = detail?.returnSection && pathnameRef.current === "/"
+                ? document.getElementById(detail.returnSection)
+                : null;
+            if (routePath && returnTarget) {
+                const returnUrl = new URL(window.location.href);
+                returnUrl.hash = detail.returnSection;
+                window.history.replaceState({
+                    ...window.history.state,
+                    summitReturnPosition: {
+                        id: detail.returnSection,
+                        offset: window.scrollY - destinationTop(returnTarget),
+                    },
+                }, "", `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`);
+                historyLocationRef.current = currentLocationKey();
+            }
             const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             const duration = reducedMotion ? 30 : TRANSITION_MS;
             const blockScroll = (inputEvent) => inputEvent.preventDefault();
@@ -230,6 +251,7 @@ export default function PageTransition() {
             const routePath = window.location.pathname;
             const hash = window.location.hash;
             const id = hash ? decodeURIComponent(hash.slice(1)) : "";
+            const returnPosition = window.history.state?.summitReturnPosition;
             const label = id
                 ? LABELS[id] ?? PROJECT_LABELS[id] ?? ROUTE_LABELS[routePath] ?? "PROIECTE"
                 : ROUTE_LABELS[routePath] ?? (routePath === "/" ? "SUMMIT." : "CONTACT");
@@ -266,8 +288,12 @@ export default function PageTransition() {
                 return;
             if (hash) {
                 const target = document.getElementById(id);
-                if (target)
-                    window.scrollTo(0, destinationTop(target));
+                if (target) {
+                    const offset = routePath === "/" && returnPosition?.id === id && Number.isFinite(returnPosition.offset)
+                        ? returnPosition.offset
+                        : 0;
+                    window.scrollTo(0, destinationTop(target) + offset);
+                }
             }
             await wait(90);
             if (disposed || cancelRef.current)

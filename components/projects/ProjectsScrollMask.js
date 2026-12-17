@@ -105,10 +105,16 @@ export default function ProjectsScrollMask({ children }) {
     maskRadius,
     (radius) => `circle(${radius}% at 50% 50%)`
   );
-  const contentOpacity = useTransform(maskProgress, [0, MASK_SETTLE_PROGRESS], [0, 1]);
+  // Snap the completed reveal to exact values. Fractional scale/opacity on a
+  // sticky ancestor can leave Chromium compositing the 3D cards with text.
+  const contentOpacity = useTransform(maskProgress, (value) =>
+    value >= MASK_SETTLE_PROGRESS - 0.001 ? 1 : clamp(value / MASK_SETTLE_PROGRESS, 0, 1)
+  );
   // Keep the zoom in sync with scroll so fast entry from above cannot leave
   // carousel images scaled and clipped after the reveal has settled.
-  const contentScale = useTransform(revealProgress, [0, MASK_SETTLE_PROGRESS], [MASK_ZOOM, 1]);
+  const contentScale = useTransform(revealProgress, (value) =>
+    value >= MASK_SETTLE_PROGRESS - 0.001 ? 1 : MASK_ZOOM - (MASK_ZOOM - 1) * clamp(value / MASK_SETTLE_PROGRESS, 0, 1)
+  );
 
 
   useMotionValueEvent(maskRadius, "change", (radius) => {
@@ -135,9 +141,9 @@ export default function ProjectsScrollMask({ children }) {
             aria-hidden={!contentReady}
             inert={!contentReady}
             style={{
-              maskImage: motionReduced ? "none" : irisMask,
-              WebkitMaskImage: motionReduced ? "none" : irisMask,
-              "--mobile-reveal-clip": motionReduced ? "none" : mobileRevealClip,
+              maskImage: contentReady ? "none" : irisMask,
+              WebkitMaskImage: contentReady ? "none" : irisMask,
+              "--mobile-reveal-clip": contentReady ? "none" : mobileRevealClip,
               maskRepeat: "no-repeat",
               WebkitMaskRepeat: "no-repeat",
             }}
