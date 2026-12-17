@@ -448,3 +448,13 @@ body::-webkit-scrollbar {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Shared keyframe used by the footer Tailwind animation utility. */
+@keyframes footer-metal-sweep {
+          from {
+            background-position: 0% 50%;
+          }
+          to {
+            background-position: 100% 50%;
+          }
+        }

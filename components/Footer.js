@@ -35,6 +35,20 @@ const footerGroups = [
   },
 ];
 
+// Tailwind utilities preserve all interaction and responsive variants.
+const FOOTER_WORDMARK_STYLES = [
+  "[background-image:linear-gradient(_112deg,_#765f55_0%,_#f5dfcc_16%,_#b8927e_30%,_#fff1df_43%,_#8d6c5e_55%,_#e8cbb5_70%,_#fff4e8_82%,_#806357_100%_)]",
+  "[background-size:220%_100%]",
+  "[background-position:0%_50%]",
+  "[background-clip:text]",
+  "[-webkit-background-clip:text]",
+  "[color:transparent]",
+  "[-webkit-text-fill-color:transparent]",
+  "[filter:drop-shadow(0_1px_0_rgb(255_242_226_/_32%))_drop-shadow(0_14px_34px_rgb(179_134_109_/_12%))]",
+  "[animation:footer-metal-sweep_16s_ease-in-out_infinite_alternate]",
+  "[@media(prefers-reduced-motion:reduce)]:[animation:none]",
+].join(" ");
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -178,7 +192,7 @@ export default function Footer() {
         <div className="mt-auto pt-[4svh] text-center">
           <p
             aria-label="Summit."
-            className="footer-wordmark w-full whitespace-nowrap px-[1vw] font-futura text-[clamp(2.8rem,13.5vw,16.5rem)] font-bold leading-[1.04] tracking-[-0.055em] lg:tracking-[0.1em]"
+            className={`${FOOTER_WORDMARK_STYLES} footer-wordmark w-full whitespace-nowrap px-[1vw] font-futura text-[clamp(2.8rem,13.5vw,16.5rem)] font-bold leading-[1.04] tracking-[-0.055em] lg:tracking-[0.1em]`}
           >
             Summit.
           </p>
@@ -187,44 +201,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-
-      <style jsx>{`
-        .footer-wordmark {
-          background-image: linear-gradient(
-            112deg,
-            #765f55 0%,
-            #f5dfcc 16%,
-            #b8927e 30%,
-            #fff1df 43%,
-            #8d6c5e 55%,
-            #e8cbb5 70%,
-            #fff4e8 82%,
-            #806357 100%
-          );
-          background-size: 220% 100%;
-          background-position: 0% 50%;
-          background-clip: text;
-          -webkit-background-clip: text;
-          color: transparent;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 1px 0 rgb(255 242 226 / 32%))
-            drop-shadow(0 14px 34px rgb(179 134 109 / 12%));
-          animation: footer-metal-sweep 16s ease-in-out infinite alternate;
-        }
-        @keyframes footer-metal-sweep {
-          from {
-            background-position: 0% 50%;
-          }
-          to {
-            background-position: 100% 50%;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .footer-wordmark {
-            animation: none;
-          }
-        }
-      `}</style>
     </footer>
   );
 }

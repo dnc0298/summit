@@ -20,6 +20,76 @@ import {
   Sparkles,
 } from "lucide-react";
 
+// Tailwind utilities preserve all interaction and responsive variants.
+const SERVICE_STYLES = [
+  "[&_.services-card_>_:not(.services-hover-silk):not(.services-hover-cursor)]:[position:relative]",
+  "[&_.services-card_>_:not(.services-hover-silk):not(.services-hover-cursor)]:[z-index:1]",
+  "[&_.services-card_.services-hover-silk]:[z-index:0]",
+  "[&_.services-card_.services-hover-silk]:[clip-path:inset(0_0_100%_0)]",
+  "[&_.services-card_.services-hover-silk]:[transition:clip-path_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card_.services-hover-silk]:[will-change:clip-path]",
+  "[&_.services-card_.services-hover-cursor]:[z-index:0]",
+  "[&_.services-card_.services-hover-cursor]:[clip-path:inset(0_0_100%_0)]",
+  "[&_.services-card_.services-hover-cursor]:[transition:clip-path_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card_.services-hover-cursor]:[will-change:clip-path]",
+  "[&_.services-card:hover_.services-hover-silk]:[clip-path:inset(0_0_0_0)]",
+  "[&_.services-card:hover_.services-hover-cursor]:[clip-path:inset(0_0_0_0)]",
+  "[&_.services-card:focus-within_.services-hover-silk]:[clip-path:inset(0_0_0_0)]",
+  "[&_.services-card:focus-within_.services-hover-cursor]:[clip-path:inset(0_0_0_0)]",
+  "[&_.services-card]:[transition:color_900ms_cubic-bezier(0.22,_1,_0.36,_1),_border-color_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card_h3]:[transition:color_900ms_cubic-bezier(0.22,_1,_0.36,_1),_border-color_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card_p]:[transition:color_900ms_cubic-bezier(0.22,_1,_0.36,_1),_border-color_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card_li]:[transition:color_900ms_cubic-bezier(0.22,_1,_0.36,_1),_border-color_900ms_cubic-bezier(0.22,_1,_0.36,_1)]",
+  "[&_.services-card:hover]:[color:#fff]",
+  "[&_.services-card:hover_h3]:[color:#fff]",
+  "[&_.services-card:hover_p]:[color:#fff]",
+  "[&_.services-card:hover_li]:[color:#fff]",
+  "[&_.services-card:focus-within]:[color:#fff]",
+  "[&_.services-card:focus-within_h3]:[color:#fff]",
+  "[&_.services-card:focus-within_p]:[color:#fff]",
+  "[&_.services-card:focus-within_li]:[color:#fff]",
+  "[&_.services-card:hover_.service-included-label]:[color:rgb(255_255_255_/_55%)]",
+  "[&_.services-card:focus-within_.service-included-label]:[color:rgb(255_255_255_/_55%)]",
+  "[&_.services-card:hover_li]:[border-color:rgb(255_255_255_/_28%)]",
+  "[&_.services-card:focus-within_li]:[border-color:rgb(255_255_255_/_28%)]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card_.services-hover-silk]:[transition-duration:1ms]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card_.services-hover-cursor]:[transition-duration:1ms]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card]:[transition-duration:1ms]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card_h3]:[transition-duration:1ms]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card_p]:[transition-duration:1ms]",
+  "[@media(prefers-reduced-motion:reduce)]:[&_.services-card_li]:[transition-duration:1ms]",
+  "[&_.skill-logo]:[display:inline-flex]",
+  "[&_.skill-logo]:[width:30px]",
+  "[&_.skill-logo]:[height:30px]",
+  "[&_.skill-logo]:[align-items:center]",
+  "[&_.skill-logo]:[justify-content:center]",
+  "[&_.skill-logo]:[flex:0_0_auto]",
+  "[&_.skill-logo]:[color:#333]",
+  "[&_.skill-logo--adobe]:[border-radius:6px]",
+  "[&_.skill-logo--adobe]:[background:#333]",
+  "[&_.skill-logo--adobe]:[color:#fff]",
+  "[&_.skill-logo--adobe]:[font:600_18px/1_Arial,_sans-serif]",
+  "[&_.skill-logo--adobe]:[letter-spacing:-0.06em]",
+  "[&_.skill-logo--next]:[border-radius:6px]",
+  "[&_.skill-logo--next]:[background:#333]",
+  "[&_.skill-logo--next]:[color:#fff]",
+  "[&_.skill-logo--next]:[font:600_18px/1_Arial,_sans-serif]",
+  "[&_.skill-logo--next]:[letter-spacing:-0.06em]",
+  "[&_.skill-logo--figma]:[fill:currentColor]",
+  "[&_.skill-logo--react]:[width:32px]",
+  "[&_.skill-logo--tailwind]:[width:32px]",
+  String.raw`[&_.services-logo-loop_.logoloop\_\_content]:[gap:10px]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_content]:[border-radius:9999px]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_content]:[background:#f0f0f0]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_content]:[padding:7px_15px_7px_8px]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_label]:[color:#171717]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_label]:[font-size:15px]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_label]:[font-weight:500]`,
+  String.raw`[&_.services-logo-loop_.logoloop\_\_label]:[letter-spacing:0]`,
+  String.raw`[@media(max-width:640px)]:[&_.services-logo-loop_.logoloop\_\_label]:[font-size:13px]`,
+  String.raw`[@media(max-width:640px)]:[&_.services-logo-loop_.logoloop\_\_content]:[padding-right:12px]`,
+].join(" ");
+
 const skillLogos = [
   {
     node: <span className="skill-logo skill-logo--adobe">Ps</span>,
@@ -180,7 +250,7 @@ export default function Services() {
     <section
       id="servicii"
       aria-labelledby="services-title"
-      className="services-section relative z-10 w-full bg-white text-black"
+      className={`services-section relative z-10 w-full bg-white text-black ${SERVICE_STYLES}`}
     >
       <div className="services-intro grid grid-cols-1 gap-y-7 px-[6.4vw] pb-10 pt-[15svh] md:grid-cols-[24%_1fr] md:gap-y-0 md:pb-12 md:pt-[17svh]">
         <p className="font-hybi text-[0.8rem] font-semibold tracking-[0.08em] sm:text-sm md:text-base lg:text-lg">
@@ -283,111 +353,6 @@ export default function Services() {
           </article>
         ))}
       </div>
-
-      <style jsx>{`
-        :global(
-          .services-card
-            > :not(.services-hover-silk):not(.services-hover-cursor)
-        ) {
-          position: relative;
-          z-index: 1;
-        }
-        :global(.services-card .services-hover-silk),
-        :global(.services-card .services-hover-cursor) {
-          z-index: 0;
-          clip-path: inset(0 0 100% 0);
-          transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1);
-          will-change: clip-path;
-        }
-        :global(.services-card:hover .services-hover-silk),
-        :global(.services-card:hover .services-hover-cursor),
-        :global(.services-card:focus-within .services-hover-silk),
-        :global(.services-card:focus-within .services-hover-cursor) {
-          clip-path: inset(0 0 0 0);
-        }
-        :global(.services-card),
-        :global(.services-card h3),
-        :global(.services-card p),
-        :global(.services-card li) {
-          transition:
-            color 900ms cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 900ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        :global(.services-card:hover),
-        :global(.services-card:hover h3),
-        :global(.services-card:hover p),
-        :global(.services-card:hover li),
-        :global(.services-card:focus-within),
-        :global(.services-card:focus-within h3),
-        :global(.services-card:focus-within p),
-        :global(.services-card:focus-within li) {
-          color: #fff;
-        }
-        :global(.services-card:hover .service-included-label),
-        :global(.services-card:focus-within .service-included-label) {
-          color: rgb(255 255 255 / 55%);
-        }
-        :global(.services-card:hover li),
-        :global(.services-card:focus-within li) {
-          border-color: rgb(255 255 255 / 28%);
-        }
-        @media (prefers-reduced-motion: reduce) {
-          :global(.services-card .services-hover-silk),
-          :global(.services-card .services-hover-cursor),
-          :global(.services-card),
-          :global(.services-card h3),
-          :global(.services-card p),
-          :global(.services-card li) {
-            transition-duration: 1ms;
-          }
-        }
-        :global(.skill-logo) {
-          display: inline-flex;
-          width: 30px;
-          height: 30px;
-          align-items: center;
-          justify-content: center;
-          flex: 0 0 auto;
-          color: #333;
-        }
-        :global(.skill-logo--adobe),
-        :global(.skill-logo--next) {
-          border-radius: 6px;
-          background: #333;
-          color: #fff;
-          font:
-            600 18px/1 Arial,
-            sans-serif;
-          letter-spacing: -0.06em;
-        }
-        :global(.skill-logo--figma) {
-          fill: currentColor;
-        }
-        :global(.skill-logo--react),
-        :global(.skill-logo--tailwind) {
-          width: 32px;
-        }
-        :global(.services-logo-loop .logoloop__content) {
-          gap: 10px;
-          border-radius: 9999px;
-          background: #f0f0f0;
-          padding: 7px 15px 7px 8px;
-        }
-        :global(.services-logo-loop .logoloop__label) {
-          color: #171717;
-          font-size: 15px;
-          font-weight: 500;
-          letter-spacing: 0;
-        }
-        @media (max-width: 640px) {
-          :global(.services-logo-loop .logoloop__label) {
-            font-size: 13px;
-          }
-          :global(.services-logo-loop .logoloop__content) {
-            padding-right: 12px;
-          }
-        }
-      `}</style>
     </section>
   );
 }

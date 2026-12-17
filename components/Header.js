@@ -49,6 +49,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
+    <>
     <header
       aria-hidden={footerVisible}
       className={`site-header fixed left-[4vw] right-[4vw] top-0 z-50 grid grid-cols-[42px_1fr_auto] items-start pt-[2.2vh] text-white mix-blend-difference transition-[opacity,transform] duration-500 ease-out md:left-[5vw] md:right-[5vw] md:grid-cols-[70px_1fr_auto] md:pt-[2.6vh] lg:left-[5.6vw] lg:right-[5.6vw] lg:grid-cols-[100px_1fr_auto] lg:pt-[3.3vh] ${footerVisible ? "pointer-events-none -translate-y-3 opacity-0" : "opacity-100"}`}
@@ -76,7 +77,15 @@ export default function Header() {
         <Link href="/#despre" onClick={(event) => beginSectionTransition(event, "despre")} className="ml-[0.35rem] text-[0.85rem] transition-opacity hover:opacity-50 md:ml-2 md:text-[clamp(1rem,1.55vw,1.2rem)] lg:ml-3 lg:text-[1.28rem]"><FlipLinkText text="Despre mine" /></Link>
         <Link href="/contact" onClick={(event) => beginRouteTransition(event, "/contact")} className="ml-[0.35rem] text-[0.85rem] transition-opacity hover:opacity-50 md:ml-2 md:text-[clamp(1rem,1.55vw,1.2rem)] lg:ml-3 lg:text-[1.28rem]"><FlipLinkText text="Contact" /></Link>
       </nav>
-      <div className="flex justify-end">
+      <div aria-hidden="true" className="h-[30px] w-[118px] md:h-[38px] md:w-[145px] lg:h-[42px] lg:w-[170px]" />
+    </header>
+    {/* Keep the opaque CTA outside the logo/navigation blend layer. Android
+        WebViews can flatten that layer and erase the button label. */}
+    <div
+      aria-hidden={footerVisible}
+      inert={footerVisible || undefined}
+      className={`fixed right-[4vw] top-[2.2vh] z-50 transition-[opacity,transform] duration-500 ease-out md:right-[5vw] md:top-[2.6vh] lg:right-[5.6vw] lg:top-[3.3vh] ${footerVisible ? "pointer-events-none -translate-y-3 opacity-0" : "opacity-100"}`}
+    >
         <SpecularButton
           size="sm" tint="#ffffff" tintOpacity={0.04} textColor="#ffffff" lineColor="#ffffff"
           baseColor="#525252" intensity={1} idleIntensity={0.25} thickness={1} glow={0.8}
@@ -90,6 +99,6 @@ export default function Header() {
           </span>
         </SpecularButton>
       </div>
-    </header>
+    </>
   );
 }

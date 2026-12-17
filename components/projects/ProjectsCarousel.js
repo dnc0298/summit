@@ -112,13 +112,19 @@ export default function ProjectsCarousel({ projects }) {
 
     updateAllProjectsPosition();
     let updateFrame = null;
+    let onScreen = false;
     const schedulePositionUpdate = () => {
-      if (updateFrame !== null) return;
+      if (!onScreen || updateFrame !== null) return;
       updateFrame = window.requestAnimationFrame(() => {
         updateFrame = null;
         updateAllProjectsPosition();
       });
     };
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (onScreen) schedulePositionUpdate();
+    });
+    if (contentRef.current) visibility.observe(contentRef.current);
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
@@ -136,6 +142,7 @@ export default function ProjectsCarousel({ projects }) {
 
     return () => {
       observer?.disconnect();
+      visibility.disconnect();
       if (updateFrame !== null) window.cancelAnimationFrame(updateFrame);
       window.removeEventListener("resize", schedulePositionUpdate);
       window.removeEventListener("scroll", schedulePositionUpdate);
@@ -174,7 +181,7 @@ export default function ProjectsCarousel({ projects }) {
                 src={activeProject.image}
                 alt={activeProject.imageAlt}
                 fill
-                priority={activeIndex === 0}
+                loading="lazy"
                 sizes="(max-width: 767px) 40vw, (max-width: 1279px) 25vw, 20vw"
                 className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                 style={{ objectFit: "contain" }}

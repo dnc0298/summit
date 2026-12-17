@@ -9,6 +9,7 @@ import SelectedProjects from "@/components/SelectedProjects";
 export default function Home() {
   return (
     <>
+      <div aria-hidden="true" data-hero-viewport className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] min-h-[560px]" />
       <main
         id="hero"
         className="hero-section sticky top-0 z-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-black text-white"

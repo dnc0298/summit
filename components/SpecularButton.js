@@ -275,13 +275,18 @@ export default function SpecularButton({
     const button = buttonRef.current;
     const canvas = canvasRef.current;
 
-    const gl = canvas?.getContext("webgl2", {
+    // Touch devices keep the CSS rim and tap feedback, without a WebGL context
+    // for a mouse proximity effect that cannot be used there.
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
+
+    let gl;
+    try { gl = canvas?.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false,
-    });
+    }); } catch { return; }
 
     if (!button || !canvas || !gl) return;
 
@@ -640,7 +645,7 @@ export default function SpecularButton({
       onClick={onClick}
       className={`
         relative isolate inline-flex items-center justify-center
-        gap-2 overflow-visible
+        gap-2 overflow-visible border border-white/25
         font-hybi font-semibold leading-none tracking-[0.02em]
         text-center whitespace-nowrap
         shadow-[0_10px_24px_-14px_rgba(0,0,0,0.45)]
